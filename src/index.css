@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+/* Tokens from yamap.com (8 Dec 2026): ink #222, grey #757575, mist #f0f0f0, the red of the YAMAP mark #e60012,
+   black pill buttons, heavy rounded Japanese headlines on nature photos, Noto Sans JP body. */
+@theme {
+  --color-ink: #222222;
+  --color-grey: #757575;
+  --color-rule: #d8d8d8;
+  --color-mist: #f0f0f0;
+  --color-red: #e60012;
+  --font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  --font-round: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif;
+}
+html { background: #fff; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font-family: var(--font-sans); color: var(--color-ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+@layer base { h1, h2, h3 { word-break: keep-all; line-break: strict; } p { line-break: strict; } }
+::selection { background: #222; color: #fff; }
+:focus-visible { outline: 2px solid #e60012; outline-offset: 3px; }
+.round { font-family: var(--font-round); }
+@keyframes ping { 0% { transform: scale(1); opacity: .55 } 100% { transform: scale(3.2); opacity: 0 } }
+.ping { animation: ping 1.8s cubic-bezier(.2,.6,.3,1) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
